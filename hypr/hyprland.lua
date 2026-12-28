@@ -11,7 +11,7 @@ hl.monitor({ output = "", mode = "1920x1080@60", position = "auto", scale = 1 })
 -- MY PROGRAMS
 ----------------
 local terminal    = "kitty"
-local fileManager = "strata"
+local fileManager = ".local/bin/strata"
 local menu        = "rofi -show drun"
 
 ----------------
@@ -46,7 +46,7 @@ hl.config({
 
     general = {
         gaps_in = 0,
-        gaps_out = 0,
+        gaps_out = 2,
         border_size = 0,
         col = {
             active_border = "rgba(89b4ffff)",
@@ -60,12 +60,9 @@ hl.config({
     decoration = {
         active_opacity = 1.0,
         inactive_opacity = 0.8,
-        screen_shader = shaders .. "grayscale.frag", -- start in grayscale
         shadow = { enabled = false, range = 4, render_power = 3, color = 0xee1a1a1a },
         blur = { enabled = false, size = 5, passes = 3, vibrancy = 0.2 },
     },
-
-    animations = { enabled = true },
 
     dwindle = { preserve_split = true },
     master = { new_status = "master" },
@@ -90,32 +87,38 @@ hl.config({
 ----------------
 -- ANIMATIONS (only used if enabled = true above)
 ----------------
+hl.config({ animations = { enabled = true } })
+
 local function curve(name, x1, y1, x2, y2)
     hl.curve(name, { type = "bezier", points = { { x1, y1 }, { x2, y2 } } })
 end
 
-curve("wind", 0.05, 0.9, 0.1, 1.05)
-curve("winIn", 0.1, 1.1, 0.1, 1.1)
-curve("winOut", 0.3, -0.3, 0, 1)
+curve("durma", 1, 1, 1, 1)
+curve("firlat", 0.25, 1, 0.5, 1)
+curve("firlama", 0.05, 0.9, 0.1, 1.05)
+curve("wind", 0.05, 0.9, 0.1, 1.0)
+curve("winIn", 0.05, 0.9, 0.1, 1.01)
+curve("winOut", 0.7, 0, 0.1, 1.0)
+curve("linear", 0.0, 0.0, 1.0, 1.0)
 curve("liner", 1, 1, 1, 1)
-curve("overshot", 0.05, 0.9, 0.1, 1.05)
-curve("smoothOut", 0.5, 0, 0.99, 0.99)
-curve("smoothIn", 0.5, -0.5, 0.68, 1.5)
+curve("almostLinear", 0.5, 0.5, 0.75, 1.0)
 
 local function anim(leaf, speed, bezier, style)
-    hl.animation({ leaf = leaf, enabled = true, speed = 5, bezier = bezier, style = style })
+    hl.animation({ leaf = leaf, enabled = true, speed = speed, bezier = bezier, style = style })
 end
 
-anim("windows", 6, "wind", "slide")
-anim("windowsIn", 5, "winIn", "slide")
-anim("windowsOut", 3, "smoothOut", "slide")
-anim("windowsMove", 5, "wind", "slide")
+anim("windows", 10, "wind", "slide")
+anim("windowsIn", 4, "winIn", "slide")
+anim("windowsMove", 4, "wind", "slide")
+anim("layers", 20, "default", "fade") -- 20 = 2 seconds
+anim("layersIn", 5, "firlat", "slide bottom")
+anim("layersOut", 4, "firlat", "slide bottom")
 anim("border", 1, "liner")
-anim("borderangle", 180, "liner", "loop")
-anim("fade", 3, "smoothOut")
-anim("workspacesIn", 5, "winIn", "fade")
-anim("workspacesOut", 5, "winOut", "fade")
-anim("workspaces", 5, "overshot")
+anim("borderangle", 60, "durma", "loop")
+anim("workspaces", 5, "wind", "slide")
+anim("fadeIn", 1.73, "almostLinear")
+anim("fadeOut", 1.46, "almostLinear")
+anim("fade", 3.03, "almostLinear")
 
 ----------------
 -- KEYBINDINGS
