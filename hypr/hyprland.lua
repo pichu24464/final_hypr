@@ -150,7 +150,8 @@ hl.bind(modShift .. " + P", hl.dsp.window.pseudo())
 hl.bind(mod .. " + S", hl.dsp.layout("togglesplit"))
 run(mod .. " + B", "firefox")
 run(mod .. " + C", "code")
-run(mod .. " + P", HOME .. "/apps/namida")
+run(mod .. " + P", "namida")
+run(modShift .. " + P", "killall namida")
 run(mod .. " + D", HOME .. "/.local/bin/define")
 
 -- Lock, bar, system
