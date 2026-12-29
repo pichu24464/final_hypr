@@ -3,6 +3,7 @@ yay -S nvim wl-clipboard \
 pacman -S ttf-jetbrains-mono-nerd \
 yay -S hyprland hyprsunset hyprpaper hyprlock hypridle hyprshot waybar rofi brightnessctl kitty git fish python-pip imv wl-clipboard openssh bluetui mako ttf-font-awesome fastfetch neovim grub-customizer xorg-xhost wpaperd yazi strata \
 sudo pacman -S fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt fcitx5-hangul noto-fonts-cjk
+sudo pacman -S grim slurp tesseract tesseract-data-eng wl-clipboard satty
 git config --global user.name "newbiedeveloper968" && git config --global user.email "newbiedeveloper968@gmail.com" \
 ssh-keygen -t ed25519 -C "newbiedeveloper968@gmail.com"
 nvim ~/.ssh/id_ed25519.pub
